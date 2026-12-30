@@ -1,4 +1,4 @@
-# Starts the event photo app. Double-click run.cmd, or type .\run in a terminal.
+# Starts the event photo app. Double-click run.cmd, or type .\run.cmd in a terminal.
 Set-Location $PSScriptRoot
 $Host.UI.RawUI.WindowTitle = 'Event photos'
 $code = 1
