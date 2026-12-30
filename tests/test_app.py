@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from PIL import Image, ImageFilter
 
 from backend import app as appmod
-from backend import config, db
+from backend import config, db, models
 from backend.scan import clarity, scan
 
 RNG = np.random.default_rng(0)
@@ -225,3 +225,21 @@ def test_index_from_before_the_blur_slider_is_upgraded(env):
     scan(con, FakeEngine)
     assert con.execute("SELECT COUNT(*) FROM faces WHERE clarity IS NULL").fetchone()[0] == 0
     con.close()
+
+
+def test_models_download_is_checked_and_leaves_nothing_behind(tmp_path, monkeypatch):
+    good = {"det_10g.onnx": b"detector", "w600k_r50.onnx": b"recognizer"}
+    archive = tmp_path / "models.zip"
+    with zipfile.ZipFile(archive, "w") as z:
+        for name, data in good.items():
+            z.writestr(name, data)
+    monkeypatch.setattr(config, "MODELS", tmp_path / "models")
+    monkeypatch.setattr(models, "URL", archive.as_uri())
+    with pytest.raises(SystemExit, match="isn't the expected file"):
+        models.ensure_models()
+    assert list(config.MODELS.iterdir()) == []
+    monkeypatch.setattr(models, "SHA256", {n: hashlib.sha256(d).hexdigest() for n, d in good.items()})
+    models.ensure_models()
+    assert {p.name: p.read_bytes() for p in config.MODELS.iterdir()} == good
+    monkeypatch.setattr(models, "URL", "file:///nowhere")
+    models.ensure_models()  # already there: no download

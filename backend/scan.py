@@ -126,6 +126,8 @@ def scan(con, engine_factory=None) -> None:
     print(f"Indexing {len(todo)} of {len(files)} photos...", flush=True)
     if engine_factory is None:
         from .faces import FaceEngine as engine_factory
+        from .models import ensure_models
+        ensure_models()
     engine, start, faces, failed = engine_factory(), time.time(), 0, 0
     with ThreadPoolExecutor(8) as pool:
         for at in range(0, len(todo), 16):  # small batches keep memory bounded

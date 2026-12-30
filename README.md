@@ -1,7 +1,7 @@
 # Event photo tagger
 
 For weddings, parties, reunions and other events. Finds every face in a photo folder, groups the ones that look alike, and asks who they are.
-Then you can find photos by one or more people. Everything runs on this PC.
+Then you can find photos by one or more people. Everything runs on your own computer.
 
 - [Using it](#using-it)
 - [How it works](#how-it-works): [detect](#1-detect-where-are-the-faces) → [align](#2-align-put-every-face-in-the-same-pose) → [embed](#3-embed-turn-a-face-into-numbers) → [group](#4-group-which-faces-are-the-same-person) → [suggest](#5-suggest-learn-from-the-names-you-give)
@@ -21,8 +21,10 @@ Keep the window open. Needs [uv](https://docs.astral.sh/uv/) and Node.js.
 - **Another event:** set `EVENT_DATA` to a new folder, so each event has its own index. `--port 9000` changes the port.
 - **Your data:** `data/index.db` holds all names and tags, with daily copies in `data/backups/`.
   Photos are only ever read. `data/cache/` holds thumbnails.
-- **Face models:** InsightFace `buffalo_l`, in `data/models/buffalo_l/`, licensed for non-commercial use.
-  They aren't included: [download them](https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_l.zip) and unzip it there.
+- **Face models:** InsightFace `buffalo_l`, licensed for non-commercial use. They download by themselves the first time
+  (about 280 MB) into `data/models/`.
+- **macOS and Linux:** `cd frontend && npm install && npm run build`, then `uv run python -m backend --photos ~/my-photos`.
+  This should work, using the processor instead of the graphics card, but it has only been tested on Windows.
 
 ## How it works
 
@@ -171,6 +173,7 @@ Names you've already saved aren't affected.
 |---|---|
 | `backend/scan.py` | Finds new, changed, moved or deleted photos, and makes thumbnails |
 | `backend/faces.py` | Steps 1–3, using ONNX Runtime |
+| `backend/models.py` | Downloads the face models and checks them |
 | `backend/grouping.py` | Steps 4–5 |
 | `backend/app.py` | Web server (FastAPI): PIN, labeling, search, undo |
 | `backend/db.py` | The SQLite tables and daily backup |
