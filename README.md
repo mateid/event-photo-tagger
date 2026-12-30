@@ -191,3 +191,8 @@ Names you've already saved aren't affected.
 **Read more:** [SCRFD paper](https://arxiv.org/abs/2105.04714) · [ArcFace paper](https://arxiv.org/abs/1801.07698) ·
 [InsightFace](https://github.com/deepinsight/insightface) ·
 [Hierarchical clustering in SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html)
+
+## License
+
+The code is [MIT licensed](LICENSE). The InsightFace face models are separate: they aren't included here and are
+licensed for non-commercial use only.
