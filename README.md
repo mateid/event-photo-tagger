@@ -11,11 +11,31 @@ Then you can find photos by one or more people. Everything runs on your own comp
 
 ## Using it
 
-The first time, tell it where the photos are: `.\run.cmd --photos "D:\my-photos"`. It remembers the folder,
-so after that just double-click `run.cmd`, or type `.\run.cmd` in a terminal. It indexes any new photos, then prints the address, QR code and PIN.
-Keep the window open. Needs [uv](https://docs.astral.sh/uv/) and Node.js.
+Needs [uv](https://docs.astral.sh/uv/) and Node.js. Open PowerShell in this folder. The first time, tell it where the photos are:
 
-- **Change the PIN:** `.\run.cmd --pin 1234` (signs out every device)
+```powershell
+.\run.ps1 --photos "D:\my-photos"
+```
+
+It remembers the folder, so after that just use `.\run.ps1`. It indexes any new photos, then prints the address, QR code
+and PIN. Keep the window open.
+
+**"Running scripts is disabled on this system"?** That's the Windows default. Either allow it just this once:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run.ps1 --photos "D:\my-photos"
+```
+
+or allow local scripts for your user account from now on:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+If you downloaded a ZIP instead of using `git clone`, and it says the script "is not digitally signed", also run
+`Unblock-File .\run.ps1` once.
+
+- **Change the PIN:** `.\run.ps1 --pin 1234` (signs out every device)
 - **Skip blurry faces:** open **Blur limit** on the Label page and drag the slider. It shows real faces on both sides of the
   limit. Nothing is deleted, names you've saved stay, and moving it back brings the faces back.
 - **Another event:** set `EVENT_DATA` to a new folder, so each event has its own index. `--port 9000` changes the port.

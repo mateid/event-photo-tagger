@@ -28,7 +28,7 @@ def main():
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     if not (config.ROOT / "frontend" / "dist" / "index.html").exists():
-        raise SystemExit("The web page isn't built yet. Start with run.cmd, or run: cd frontend && npm install && npm run build")
+        raise SystemExit("The web page isn't built yet. Start with run.ps1, or run: cd frontend && npm install && npm run build")
     if args.pin is not None and len(args.pin.strip()) < 4:
         raise SystemExit("Use a PIN of at least 4 characters.")
     with socket.socket() as probe:

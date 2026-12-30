@@ -1,4 +1,4 @@
-# Starts the event photo app. Double-click run.cmd, or type .\run.cmd in a terminal.
+# Starts the event photo app. Type .\run.ps1 in PowerShell; see README.md if Windows blocks it.
 Set-Location $PSScriptRoot
 $Host.UI.RawUI.WindowTitle = 'Event photos'
 $code = 1

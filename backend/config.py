@@ -21,7 +21,7 @@ def use_photos(folder: str | None = None) -> None:
         (DATA / "config.json").write_text(json.dumps(cfg, indent=2))
     chosen = folder or os.environ.get("EVENT_PHOTOS") or cfg.get("photos")
     if not chosen:
-        raise SystemExit("Which photos? The first time, start with:  .\\run.cmd --photos \"D:\\my-photos\"")
+        raise SystemExit("Which photos? The first time, start with:  .\\run.ps1 --photos \"D:\\my-photos\"")
     PHOTOS = Path(chosen).expanduser().resolve()
 
 
