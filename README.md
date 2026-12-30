@@ -1,5 +1,7 @@
 # Event photo tagger
 
+![Illustration of a group photo with four people tagged by name and one marked “Who is this?”](docs/social-preview.png)
+
 For weddings, parties, reunions and other events. Finds every face in a photo folder, groups the ones that look alike, and asks who they are.
 Then you can find photos by one or more people. Everything runs on your own computer.
 
