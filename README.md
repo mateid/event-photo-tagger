@@ -42,9 +42,32 @@ If you downloaded a ZIP instead of using `git clone`, and it says the script "is
 - **Your data:** `data/index.db` holds all names and tags, with daily copies in `data/backups/`.
   Photos are only ever read. `data/cache/` holds thumbnails.
 - **Face models:** InsightFace `buffalo_l`, licensed for non-commercial use. They download by themselves the first time
-  (about 280 MB) into `data/models/`.
+  (about 280 MB). [Install them by hand](#installing-the-face-models-by-hand) if that fails or the computer is offline.
 - **macOS and Linux:** `cd frontend && npm install && npm run build`, then `uv run python -m backend --photos ~/my-photos`.
   This should work, using the processor instead of the graphics card, but it has only been tested on Windows.
+
+### Installing the face models by hand
+
+1. Download [`buffalo_l.zip`](https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_l.zip) from the
+   [InsightFace release page](https://github.com/deepinsight/insightface/releases/tag/v0.7).
+2. Copy these two files from the ZIP into `data/models/buffalo_l/`, creating the folders if needed. The rest aren't used.
+
+   ```
+   data/models/buffalo_l/det_10g.onnx      finds the faces
+   data/models/buffalo_l/w600k_r50.onnx    turns each face into numbers
+   ```
+3. Start the app as usual. It uses the files it finds and skips the download.
+
+Or in PowerShell, from the project folder:
+
+```powershell
+Invoke-WebRequest https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_l.zip -OutFile buffalo_l.zip
+Expand-Archive buffalo_l.zip data\models\buffalo_l
+Remove-Item buffalo_l.zip
+```
+
+The app doesn't check files you add yourself. To check them, run `Get-FileHash data\models\buffalo_l\*.onnx` and compare
+with the values in `backend/models.py`.
 
 ## How it works
 
